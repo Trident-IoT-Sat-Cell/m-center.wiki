@@ -1,5 +1,5 @@
 # 1. Introduction
-This document provides a set of rules and recommendations that will support the production of source code of uniform, high quality in all domains. It is intended as a reference document for scrips developers.
+This document provides a set of rules and recommendations that will support the production of source code of uniform, high quality in all domains. It is intended as a reference document for scripts developers.
 
 It is the m-center GitHub repository manager's responsibility to ensure scripts developed for an m-center meet this requirement. 
 
@@ -26,7 +26,7 @@ The module/component name prefix should be short (e.g., 4-6 letters) but unique 
 * short description: Short description of script functionality.
 * complexity_level: basis or advance. 
 
-E.g., GitHub directory path m-center/at_scripts/cel_modem/ contains script:\
+E.g., GitHub directory path m-center/at_scripts/cell_modem/ contains script:\
           **cellModem_all_readNameAndFirmware_basic.atl**
 
 ## Script header
