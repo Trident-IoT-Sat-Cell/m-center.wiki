@@ -14,7 +14,7 @@ The module/component name prefix should be short (e.g., 4-6 letters) but unique 
 \
 \<directory_name\>_\<supported module\>_\<short description\>_\<complexity level\>
 
-* directory_name: knowledge-based directory name(sub folder short name: audio, cell, debug, sec, fwUpdate, ipApp, con, location, mno, powerMng, sim, sys respectively for each folder).
+* directory_name: knowledge-based directory name (sub folder short name: audio, cell, debug, sec, fwUpdate, ipApp, con, location, mno, powerMng, sim, sys respectively for each folder).
 * supported module: ALL for all modems or modem name in case of a specific script.
 * short description: Short description of script functionality.
 * complexity_level: basis or advance. 
