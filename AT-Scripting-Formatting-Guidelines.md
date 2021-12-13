@@ -8,20 +8,13 @@ When editing a file, apply the referred coding convention and, in general, follo
 # 2. Coding Convention
 All the below-mentioned sections should be followed.
 
-## Script Organization  
-A _script_ consists of various sections that should be separated by several blank lines. Although there is no maximum length limit for script files, files with more than about 1000 lines are cumbersome to deal with. Lines longer than 100 columns are not handled well by all terminals and editors (and even the human OCR mechanism tends to fail) and should be avoided if possible.
-
-## Directory naming convention
-Knowledge-based names for directories are finalized and updated on the GitHub repository. Each new script (.atl) shall be saved in one of these directories. 
-If required the \cell_module directory can contain scripts or subdirectories for sub-components. 
-
 ## Script naming convention 
 File names shall start with a module name denoted by lowercase letters and an underscore, if applicable, followed by an optional component or feature name denoted by lowercase letters and an underscore, followed by an additional qualifier segment consisting of a mixed case, but starting with a lowercase letter:
 The module/component name prefix should be short (e.g., 4-6 letters) but unique in the system.
 \
 \<directory_name\>_\<supported module\>_\<short description\>_\<complexity level\>
 
-* directory_name: knowledge-based directory name.
+* directory_name: knowledge-based directory name(sub folder short name: audio, cell, debug, sec, fwUpdate, ipApp, con, location, mno, powerMng, sim, sys respectively for each folder).
 * supported module: ALL for all modems or modem name in case of a specific script.
 * short description: Short description of script functionality.
 * complexity_level: basis or advance. 
@@ -47,7 +40,8 @@ All AT scripts shall begin with the following legal headers:
 \* See the License for the specific language governing permissions and\
 \* limitations under the License.\
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\**\*\*\*\*\*\*\
-\* Synopsis:		CellModem_ALL_ReadNameAndFirmware_Basic.atl\
+\* Synopsis:		cell_all_readNameAndFirmware_basic.atl\
+\* Topic:		cell_modem\
 \* Version:		1.0\
 \* Author:		<name>\
 \* Description:	\
