@@ -16,11 +16,11 @@ The module/component name prefix should be short (e.g., 4-6 letters) but unique 
 
 * directory_name: knowledge-based directory name (sub folder short name: audio, cell, debug, sec, fwUpdate, ipApp, con, location, mno, powerMng, sim, sys respectively for each folder).
 * supported module: ALL for all modems or modem name in case of a specific script.
-* short description: Short description of script functionality.
+* short description: short description of script functionality.
 * complexity_level: basis or advance. 
 
 E.g., GitHub directory path m-center/at_scripts/cell_modem/ contains script:\
-          **cellModem_all_readNameAndFirmware_basic.atl**
+          **cell_all_readNameAndFirmware_basic.atl**
 
 ## Script header
 All AT scripts shall begin with the following legal headers:
