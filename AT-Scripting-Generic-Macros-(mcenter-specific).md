@@ -1,49 +1,53 @@
-
+# 1. Send Macros
+## Send AT command
 `string SENDAT(string cmd, int timeout, string resp, bool exactline = false); `
 
 This function is useful when variable parameters are used in AT command, a specific type of response can be required, for instance, to send some data to the modem which does not start from "AT" keyword. Empty Quotes ('') could be used as a wild-card response to get any string till \r\n that is received in response to AT command. The timeout >= 20(ms) and can only be a multiple of 10. Parameter 'exactline' can be used for returning only the string containing response specified (false by default).
 
-`string WAIT(string cmd, int timeout, bool exactline = false); `
-
-This command waits for the specified string till the "cmd" is received from the modem or timeout (milliseconds) has occurred. Returns the response containing "cmd" or an empty string in case of timeout. Parameter 'exactline' can be used for returning only the string containing response specified (false by default). This command is useful for waiting until a given URC is received. Also, in this case, the timeout >= 20(ms) and can only be a multiple of 10.
-
-`int FIND(string &str, string &search); `
-
-This function is used to search in the string "str" for the first occurrence of the sequence specified by its argument "search". Returns an integer index of first occurrence of search pattern, -1 if search pattern does not exist.
-
-
+## Send data into HEX format
 `bool SENDHEX(string in);`
 
 This function is used to send HEX data to the modem. Returns the response in bool.
 
+## Send raw text
 `bool SENDTEXT(string in);`
 
 This function is used to send raw TEXT to the modem. Returns the response in bool. E.g., `bool resp = SENDTEXT("Hello World");`
 
+# 2. Flow control SET/GET Macros
+## Set RTS 
 `void SETCOMRTS(bool &in); `
 
 Sets the RTS (request-to-send) flow control (value in: true -> low, false -> high).
 
+## Set DTR 
 `void SETCOMDTR(bool &in); `
 
 Sets the DTR (data-terminal-ready) flow control (value in: true -> low, false -> high).
 
+## Get CTS 
 `bool GETCOMCTS(void);`
 
 Used to get the CTS (clear-to-send) status of modem (return value: true -> low, false -> high).
 
+## Get DSR 
 `bool GETCOMDSR(void);`
 
 Used to get the DSR (data-set-ready) status of modem (return value: true -> low, false -> high).
 
+## Get RI 
 `bool GETCOMRI(void);`
 
 Used to get the RI (ring indicator) status of modem (return value: true -> low, false -> high).
 
+## Get DCD 
 `bool GETCOMDCD(void);`
 
 Used to get the RLSD (receive-line-signal-detect) status of modem (return value: true -> low, false -> high).
 
+# 3. Utility Macros
+
+## Swap endian
 `string SWAPENDIAN(string in);`
 
 This function is used to swap little-endian to big-endian and big-endian to little-endian, respectively. The command returns the response in string. 
@@ -54,7 +58,17 @@ string inputstr ="12345678";
 string outputstr = SWAPENDIAN(inputstr);
 uint64 outputInt64 = parseUInt(outputstr, 16);
 ```
-
+ ## Force stop script
 `void STOP(string msg);`
 
 This function stops the script after printing "msg" string on the AT Terminal.
+
+## Find substring
+`int FIND(string &str, string &search); `
+
+This function is used to search in the string "str" for the first occurrence of the sequence specified by its argument "search". Returns an integer index of first occurrence of search pattern, -1 if search pattern does not exist.
+
+## Wait command
+`string WAIT(string cmd, int timeout, bool exactline = false); `
+
+This command waits for the specified string till the "cmd" is received from the modem or timeout (milliseconds) has occurred. Returns the response containing "cmd" or an empty string in case of timeout. Parameter 'exactline' can be used for returning only the string containing response specified (false by default). This command is useful for waiting until a given URC is received. Also, in this case, the timeout >= 20(ms) and can only be a multiple of 10.
