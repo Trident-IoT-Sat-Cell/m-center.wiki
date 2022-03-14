@@ -1,10 +1,9 @@
 **Variable declarations**
 
-  `int var = 0, var2 = 10;`
-
-  object@ handle, handle2;
-
-  `const float pi = 3.141592f;`
+```
+  int var = 0, var2 = 10;
+  const float pi = 3.141592f;
+```
 
 Variables must be declared before they are used within the statement block, or any sub blocks. When the code exits the statement block where the variable was declared the variable is no longer valid.
 
