@@ -12,7 +12,11 @@ This function is used to send HEX data to the modem. Returns the response in boo
 ## Send raw text
 `bool SENDTEXT(string in);`
 
-This function is used to send raw TEXT to the modem. Returns the response in bool. E.g., `bool resp = SENDTEXT("Hello World");`
+This function is used to send raw TEXT to the modem. Returns the response in bool. 
+
+Example
+
+`bool resp = SENDTEXT("Hello World");`
 
 # 2. Flow control SET/GET Macros
 ## Set RTS 
