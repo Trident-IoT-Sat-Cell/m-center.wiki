@@ -128,13 +128,21 @@ This document provides details about all the macros, that can be used to control
    false... if the requested feature is failed 
 
 ### Input Parameters:
-1. file_name: string type name with the path of trace file. E.g., "C:/traces/trace" or "C:\\traces\\trace"
+1. file_name: string type name with the path of trace file.
 2. trace_at_cmd: bool type variable turn trace AT commands ON/OFF (TRUE: ON, FALSE: OFF)
 3. trace_protocol: (0: NONE, 1: LEON/SARA-G, 2: LISA-U/SARA-U, 3: TOBY-L2/MPCI-L2, 4: TOBY-R2/LARA-R2/TOBY-L4, 5: LARA-R3, 6: SARA-R5, 7: SARA-G4/SARA-N3)
 4. trace_mode: (0:Trace port, 1 :Trace socket, default:0/Trace port)
 
 ### Example:
-`MC_TRACE_START("C:\\traces\\trace_file",true,0);`
+
+```
+// start tracing using trace port
+MC_TRACE_START("C:\\traces\\trace_file", true, 0);
+
+// start tracing using trace socket
+MC_TRACE_START("C:\\traces\\trace_file", true, 0, 1);
+
+```
 
 ## bool MC_TRACE_STOP(void)
 This function stops tracing.
