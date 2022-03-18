@@ -1,4 +1,4 @@
-_**Supported m-center version: 02.06.00**_
+_**Supported m-center version: 02.06.00 and onwards**_
 
 # 1. Introduction
 This document provides details about all the macros, that can be used to control GUI features from AT scripting. e.g. open/close serial port, start/stop tracing etc.
