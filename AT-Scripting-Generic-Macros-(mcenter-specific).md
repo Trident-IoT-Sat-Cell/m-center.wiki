@@ -4,6 +4,18 @@
 
 This function is useful when variable parameters are used in AT command, a specific type of response can be required, for instance, to send some data to the modem which does not start from "AT" keyword. Empty Quotes ('') could be used as a wild-card response to get any string till \r\n that is received in response to AT command. The timeout >= 20(ms) and can only be a multiple of 10. Parameter 'exactline' can be used for returning only the string containing response specified (false by default).
 
+If ";" is used at the end of AT command, then it is recommended to use a double semicolon ";;" or use SENDAT() macro.
+
+Example:
+```
+ATD+123456789123;;
+
+or 
+
+string resp = SENDAT("ATD+123456789123;", 1000, "OK");
+```
+
+
 ## Send data into HEX format
 `bool SENDHEX(string in);`
 
@@ -12,7 +24,7 @@ This function is used to send HEX data to the modem. Returns the response in boo
 ## Send raw text
 `bool SENDTEXT(string in);`
 
-This function is used to send raw TEXT to the modem. Returns the response in bool. 
+This function is used to send raw TEXT to the modem. Returns the response in bool.
 
 Example
 
