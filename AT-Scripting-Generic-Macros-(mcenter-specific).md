@@ -88,3 +88,25 @@ This function is used to search in the string "str" for the first occurrence of 
 `string WAIT(string cmd, int timeout, bool exactline = false); `
 
 This command waits for the specified string till the "cmd" is received from the modem or timeout (milliseconds) has occurred. Returns the response containing "cmd" or an empty string in case of timeout. Parameter 'exactline' can be used for returning only the string containing response specified (false by default). This command is useful for waiting until a given URC is received. Also, in this case, the timeout >= 20(ms) and can only be a multiple of 10.
+
+## PAUSE command
+`void PAUSE(int timeout); `
+
+This command is used to insert a delay between AT script commands, the keyword "PAUSE" has to be used along with the desired delay in milliseconds i.e., PAUSE + space + numerical value expressed in milliseconds.
+
+E.g.,
+```
+PAUSE 1000;
+PAUSE(1000);
+```
+
+## ECHO command
+`void ECHO(string echoString); `
+
+This command is used to print commands on AT Terminal, the keyword "ECHO" can be used with the desired print string i.e., ECHO +space +string value in double quotation marks. The maximum supported length for the string is fixed to 512 bytes.
+
+E.g.,
+```
+ECHO "To be printed";
+ECHO("To be printed");
+```
