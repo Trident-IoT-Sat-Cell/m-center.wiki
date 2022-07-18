@@ -66,7 +66,7 @@ Used to get the RLSD (receive-line-signal-detect) status of modem (return value:
 ## Swap endian
 `string SWAPENDIAN(string in);`
 
-This function is used to swap little-endian to big-endian and big-endian to little-endian, respectively. The command returns the response in string. 
+This function is used to swap little-endian to big-endian and big-endian to little-endian, respectively. The command returns the response in string. <br>In case of the given string is not correctly formatted or the length of the given string is not an even number, the following warning message will be displayed. *"SwapEndian: WARNING: Ignoring last incomplete byte"*
 
 E.g.,
 ```
@@ -87,7 +87,7 @@ This function is used to search in the string "str" for the first occurrence of 
 ## Wait command
 `string WAIT(string cmd, int timeout, bool exactline = false); `
 
-This command waits for the specified string till the "cmd" is received from the modem or timeout (milliseconds) has occurred. Returns the response containing "cmd" or an empty string in case of timeout. Parameter 'exactline' can be used for returning only the string containing response specified (false by default). This command is useful for waiting until a given URC is received. Also, in this case, the timeout >= 20(ms) and can only be a multiple of 10.
+This command waits for the specified string till the "cmd" is received from the modem or timeout (milliseconds) has occurred. Returns the response containing "cmd" or an empty string in case of timeout. Parameter 'exactline' can be used for returning only the string containing response specified (false by default). This command is useful for waiting until a given URC is received. Also, in this case, the timeout >= 20(ms) can only be a multiple of 10.
 
 ## PAUSE command
 `void PAUSE(int timeout); `
@@ -110,3 +110,30 @@ E.g.,
 ECHO "To be printed";
 ECHO("To be printed");
 ```
+## STRING2HEX command 
+`string STRING2HEX(string str);`
+
+This command is used to convert string data to its hexadecimal format and return value in string. 
+
+E.g.,
+```
+ECHO(STRING2HEX("AT"));
+```
+Output:
+```
+4154
+```
+## HEX2STRING command 
+`string HEX2STRING(string str);`
+
+This command is used to convert hexadecimal string data to its string format. 
+
+E.g.,
+```
+ECHO(HEX2STRING("4154"));
+```
+Output:
+```
+AT
+```
+
