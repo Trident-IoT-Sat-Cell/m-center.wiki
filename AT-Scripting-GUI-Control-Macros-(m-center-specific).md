@@ -342,3 +342,11 @@ This function clears AT terminal's logging.
 
 ### Example:
 `MC_TERMINAL_LOGCLEAR();`
+
+# 6. AT Scripting Macros
+
+## string GETSCRIPTPATH()
+This function returns the location of AT scripts in the system in string format.
+
+### Example:
+`ECHO(GETSCRIPTPATH());`
