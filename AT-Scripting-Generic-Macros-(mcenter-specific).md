@@ -85,9 +85,13 @@ This function stops the script after printing "msg" string on the AT Terminal.
 This function is used to search in the string "str" for the first occurrence of the sequence specified by its argument "search". Returns an integer index of first occurrence of search pattern, -1 if search pattern does not exist.
 
 ## Wait command
-`string WAIT(string cmd, int timeout, bool exactline = false); `
+`string WAIT(string str1, int timeout, bool exactline = false);`
 
-This command waits for the specified string till the "cmd" is received from the modem or timeout (milliseconds) has occurred. Returns the response containing "cmd" or an empty string in case of timeout. Parameter 'exactline' can be used for returning only the string containing response specified (false by default). This command is useful for waiting until a given URC is received. Also, in this case, the timeout >= 20(ms) can only be a multiple of 10.
+`string WAIT(string str1, string str2, int timeout, bool exactline = false);`
+
+This command waits until a specified string "str1" is received from the modem or a timeout (milliseconds) has occurred. Returns the response containing "str1" or an empty string in case of timeout. The parameter 'exactline' can be used for returning only the string containing the response specified (false by default). 
+This command can also be used with two string parameters "str1" and "str2". Returns the response if any of the strings is received.
+This command is useful for waiting until a given URC is received. Also, in this case, the timeout >= 20(ms) can only be a multiple of 10.
 
 ## PAUSE command
 `void PAUSE(int timeout); `
