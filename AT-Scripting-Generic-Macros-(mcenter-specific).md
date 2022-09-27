@@ -141,3 +141,50 @@ Output:
 AT
 ```
 
+## SET_RXTX_TERMINATION command
+`bool SET_RXTX_TERMINATION(string str);`
+
+This command sets the TX/RX termination characters. 
+Supported values are 
+```
+"CR"     : TX=CR | RX=CR 
+"LF"     : TX=LF | RX=LF 
+"CRLF"   : TX=CRLF | RX=CRLF 
+"DEFAULT": TX=CR | RX=CRLF
+```
+
+## EXEC command
+`bool EXEC(string command, string par = "", string oper = "open", string dir = "", int show = 0)`
+
+This command is used to execute an external application. It has the following parameters.
+```
+[in] string command
+[in, optional] string parameters, default value empty
+[in, optional] string operation, default value "open"
+[in, optional] string directory, default value empty
+[in, optional] int show, default value "0" (SW_HIDE)
+```
+Available values for (oper) operation:
+```
+"edit"
+"explore"
+"find"
+"open"
+"print"
+"runas"
+```
+Available values for show:
+```
+0  = SW_HIDE, 
+1  = SW_NORMAL, 
+2  = SW_SHOWMINIMIZED, 
+3  = SW_SHOWMAXIMIZED, 
+4  = SW_SHOWNOACTIVATE, 
+5  = SW_SHOW, 
+6  = SW_MINIMIZE, 
+7  = SW_SHOWMINNOACTIVE, 
+8  = SW_SHOWNA, 
+9  = SW_RESTORE, 
+10 = SW_SHOWDEFAULT, 
+11 = SW_FORCEMINIMIZE
+```
