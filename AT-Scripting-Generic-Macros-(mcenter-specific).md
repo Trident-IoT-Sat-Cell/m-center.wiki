@@ -152,6 +152,13 @@ Supported values are
 "CRLF"   : TX=CRLF | RX=CRLF 
 "DEFAULT": TX=CR | RX=CRLF
 ```
+e.g.
+```
+`SET_RXTX_TERMINATION("CR");`
+`SET_RXTX_TERMINATION("LF");`
+`SET_RXTX_TERMINATION("CRLF");`
+`SET_RXTX_TERMINATION("DEFAULT");`
+```
 
 ## EXEC command
 `bool EXEC(string command, string par = "", string oper = "open", string dir = "", int show = 0)`
@@ -164,7 +171,7 @@ This command is used to execute an external application. It has the following pa
 [in, optional] string directory, default value empty
 [in, optional] int show, default value "0" (SW_HIDE)
 ```
-Available values for (oper) operation:
+Available values for parameter=oper
 ```
 "edit"
 "explore"
@@ -173,7 +180,7 @@ Available values for (oper) operation:
 "print"
 "runas"
 ```
-Available values for show:
+Available values for parameter=show
 ```
 0  = SW_HIDE, 
 1  = SW_NORMAL, 
@@ -187,4 +194,8 @@ Available values for show:
 9  = SW_RESTORE, 
 10 = SW_SHOWDEFAULT, 
 11 = SW_FORCEMINIMIZE
+```
+e.g.
+```
+EXEC("m-center.exe","","open","",0)
 ```
