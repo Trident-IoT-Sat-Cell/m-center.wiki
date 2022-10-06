@@ -84,7 +84,7 @@ This function stops the script after printing "msg" string on the AT Terminal.
 
 This function is used to search in the string "str" for the first occurrence of the sequence specified by its argument "search". Returns an integer index of first occurrence of search pattern, -1 if search pattern does not exist.
 
-## Wait command
+## WAIT
 `string WAIT(string str1, int timeout, bool exactline = false);`
 
 `string WAIT(string str1, string str2, int timeout, bool exactline = false);`
