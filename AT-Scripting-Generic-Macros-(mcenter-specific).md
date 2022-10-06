@@ -197,5 +197,5 @@ Available values for parameter=show
 ```
 e.g.
 ```
-EXEC("m-center.exe","","open","",0)
+EXEC("m-center.exe","","open","","0");
 ```
