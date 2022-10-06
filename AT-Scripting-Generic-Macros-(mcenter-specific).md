@@ -63,7 +63,7 @@ Used to get the RLSD (receive-line-signal-detect) status of modem (return value:
 
 # 3. Utility Macros
 
-## Swap endian
+## SWAPENDIAN
 `string SWAPENDIAN(string in);`
 
 This function is used to swap little-endian to big-endian and big-endian to little-endian, respectively. The command returns the response in string. <br>In case of the given string is not correctly formatted or the length of the given string is not an even number, the following warning message will be displayed. *"SwapEndian: WARNING: Ignoring last incomplete byte"*
@@ -74,12 +74,12 @@ string inputstr ="12345678";
 string outputstr = SWAPENDIAN(inputstr);
 uint64 outputInt64 = parseUInt(outputstr, 16);
 ```
- ## Force stop script
+ ## STOP
 `void STOP(string msg);`
 
 This function stops the script after printing "msg" string on the AT Terminal.
 
-## Find substring
+## FIND
 `int FIND(string &str, string &search); `
 
 This function is used to search in the string "str" for the first occurrence of the sequence specified by its argument "search". Returns an integer index of first occurrence of search pattern, -1 if search pattern does not exist.
@@ -93,7 +93,7 @@ This command waits until a specified string "str1" is received from the modem or
 This command can also be used with two string parameters "str1" and "str2". Returns the response if any of the strings is received.
 This command is useful for waiting until a given URC is received. Also, in this case, the timeout >= 20(ms) can only be a multiple of 10.
 
-## PAUSE command
+## PAUSE
 `void PAUSE(int timeout); `
 
 This command is used to insert a delay between AT script commands, the keyword "PAUSE" has to be used along with the desired delay in milliseconds i.e., PAUSE + space + numerical value expressed in milliseconds.
@@ -104,7 +104,7 @@ PAUSE 1000;
 PAUSE(1000);
 ```
 
-## ECHO command
+## ECHO
 `void ECHO(string echoString); `
 
 This command is used to print commands on AT Terminal, the keyword "ECHO" can be used with the desired print string i.e., ECHO +space +string value in double quotation marks. The maximum supported length for the string is fixed to 512 bytes.
@@ -114,7 +114,7 @@ E.g.,
 ECHO "To be printed";
 ECHO("To be printed");
 ```
-## STRING2HEX command 
+## STRING2HEX
 `string STRING2HEX(string str);`
 
 This command is used to convert string data to its hexadecimal format and return value in string. 
@@ -127,7 +127,7 @@ Output:
 ```
 4154
 ```
-## HEX2STRING command 
+## HEX2STRING
 `string HEX2STRING(string str);`
 
 This command is used to convert hexadecimal string data to its string format. 
@@ -141,7 +141,7 @@ Output:
 AT
 ```
 
-## SET_RXTX_TERMINATION command
+## SET_RXTX_TERMINATION
 `bool SET_RXTX_TERMINATION(string str);`
 
 This command sets the TX/RX termination characters. 
@@ -160,7 +160,7 @@ e.g.
 `SET_RXTX_TERMINATION("DEFAULT");`
 ```
 
-## EXEC command
+## EXEC
 `bool EXEC(string command, string par = "", string oper = "open", string dir = "", int show = 0)`
 
 This command is used to execute an external application. It has the following parameters.
