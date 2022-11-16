@@ -1,3 +1,5 @@
+> backslash (\\) is used to write (") inside a string. e.g. str\"str
+
 # 1. Send Macros
 ## Send AT command
 `string SENDAT(string cmd, int timeout, string resp, bool exactline = false); `
