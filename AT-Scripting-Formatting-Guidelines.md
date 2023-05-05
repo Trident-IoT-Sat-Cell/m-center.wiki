@@ -81,4 +81,4 @@ Code lines including comments or comments appended to the code line should not e
 It is recommended to set your editor markers/rulers accordingly.
 
 ## Tab and indent
-Each indentation consists of 2 blanks, TAB character is not allowed and must be replaced with 2 blanks (ASCII code 32, see your editor's configuration options).
+Each indentation consists of 4 blanks, TAB character is not allowed and must be replaced with 2 blanks (ASCII code 32, see your editor's configuration options).
