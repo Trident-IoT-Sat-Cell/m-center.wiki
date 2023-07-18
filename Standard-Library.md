@@ -1,38 +1,197 @@
 # 1. String
  ## Functions
 
-`string join(const array<string> &in arr, const string &in delimiter)`
-Concatenates the strings in the array into a large string, separated by the delimiter.
+### join
+`string join(const array<string> &in arr, const string &in delimiter)`<br/>
+This function concatenates the strings in the array into a large string, separated by the given delimiter.<br/>
+**PARAMETERS**<br/>
+`arr: const array<string> &in`<br/>
+`delimiter: const string &in`<br/>
+**RETURN VALUE**<br/>
+`Return type: string`<br/>
+**EXAMPLE**<br/>
+```
+array<string> x ={"1 is digit", "2.0 is double"};
+string y = ",";
+string z = join(x,y);
+ECHO(z);
+```
+OUTPUT<br/>
+```
+AT script: 1 is digit,2.0 is double
+```
+### parseInt
+`int64 parseInt(const string &in str, uint base = 10, uint &out byteCount = 0)`<br/>
+This function parses the string for a signed integer value. The base can be 10 or 16 to support decimal numbers or hexadecimal numbers. If byteCount is provided it will be set to the number of bytes that were considered as part of the integer value.<br/>
+**PARAMETERS**<br/>
+`str: const string &in`<br/>
+`base: uint` default=10<br/>
+`byteCount: uint &out` default=0<br/>
+**RETURN VALUE**<br/>
+`Return type: int64`<br/>
+**EXAMPLE #1**<br/>
+```
+int numOfBytes=0;
+int x = parseInt("-10",10, numOfBytes);
+ECHO(x);
+ECHO(numOfBytes);
+```
+OUTPUT<br/>
+```
+AT script: -10
+AT script: 3 <--- number of bytes to contain -10. 
+```
 
-`int64 parseInt(const string &in str, uint base = 10, uint &out byteCount = 0)`
+**EXAMPLE #2**<br/>
+```
+int numOfBytes=0;
+int x = parseInt("30",10, numOfBytes);
+ECHO(x);
+ECHO(numOfBytes);
+```
+OUTPUT<br/>
+```
+AT script: 30
+AT script: 2 <--- number of bytes to contain 30. 
+```
+<br/>
 
-`uint64 parseUInt(const string &in str, uint base = 10, uint &out byteCount = 0)`
-Parses the string for an integer value. The base can be 10 or 16 to support decimal numbers or hexadecimal numbers. If byteCount is provided it will be set to the number of bytes that were considered as part of the integer value.
+### parseUInt
+`uint64 parseUInt(const string &in str, uint base = 10, uint &out byteCount = 0)`<br/>
+This function parses the string for an integer value. The base can be 10 or 16 to support decimal numbers or hexadecimal numbers. If byteCount is provided it will be set to the number of bytes that were considered as part of the integer value.<br/>
+**PARAMETERS**<br/>
+`str: const string &in`<br/>
+`base: uint` default=10<br/>
+`byteCount: uint &out` default=0<br/>
+**RETURN VALUE**<br/>
+`Return type: uint64`<br/>
+**EXAMPLE**<br/>
+```
+int numOfBytes=0;
+int x = parseInt("10",16, numOfBytes);
+ECHO(x);
+ECHO(numOfBytes);
+```
+OUTPUT<br/>
+```
+AT script: 16
+AT script: 2 <--- number of bytes to contain 16. 
+```
+<br/>
 
-`double parseFloat(const string &in, uint &out byteCount = 0)`
-Parses the string for a floating point value. If byteCount is provided it will be set to the number of bytes that were considered as part of the value.
+### parseFloat
+`double parseFloat(const string &in str, uint &out byteCount = 0)`<br/>
+This function parses the string for a floating point value. If byteCount is provided it will be set to the number of bytes that were considered as part of the value.<br/>
+**PARAMETERS**<br/>
+`str: const string &in`<br/>
+`byteCount: uint &out` default=0<br/>
+**RETURN VALUE**<br/>
+`Return type: double`<br/>
+**EXAMPLE**<br/>
+```
+int numOfBytes=0;
+float x = parseFloat("29.98",numOfBytes);
+ECHO(x);
+ECHO(numOfBytes);
+```
+OUTPUT<br/>
+```
+AT script: 29.980000
+AT script: 5 <--- number of bytes to contain 29.98.
+```
+<br/>
 
-`string formatInt(int64 val, const string &in options = '', uint width = 0)`
+### formatInt
+`string formatInt(int64 val, const string &in options = '', uint width = 0)`<br/>
+This function converts signed integer **val** to string with options as 'l' for decimal or 'H' for hexadecimal. If **width** is provided the minimum length of the return string will be the value of **width**.<br/>
+**PARAMETERS**<br/>
+`val: int64`<br/>
+`options: const string &in` default=''<br/>
+`width: uint` default=0<br/>
+**RETURN VALUE**<br/>
+`Return type: string`<br/>
+**EXAMPLE**<br/>
+```
+int number = 10;
+// Left justify number in string with 10 characters
+string justified = formatInt(number, 'l', 10);
+ECHO(justified);
 
-`string formatUInt(uint64 val, const string &in options = '', uint width = 0)`
+// Create hexadecimal representation with capital letters, right justified
+string hex = formatInt(number, 'H', 10);
+ECHO(hex);
 
-`string formatFloat(double val, const string &in options = '', uint width = 0, uint precision = 0)`
+number = -10;
+justified = formatInt(number, 'l', 10);
+ECHO(justified);
+```
+OUTPUT<br/>
+```
+AT script: 10        
+AT script:          A
+AT script: -10       
+```
+<br/>
 
-The format functions takes a string that defines how the number should be formatted. The string is a combination of the following characters:
+### formatUInt
+`string formatUInt(uint64 val, const string &in options = '', uint width = 0)`<br/>
+This function converts unsigned integer **val** to string with options as 'l' for decimal or 'H' for hexadecimal. If **width** is provided the minimum length of the return string will be the value of **width**.<br/>
+**PARAMETERS**<br/>
+`val: uint64`<br/>
+`options: const string &in` default=''<br/>
+`width: uint` default=0<br/>
+**RETURN VALUE**<br/>
+`Return type: string`<br/>
+**EXAMPLE**<br/>
+```
+int number = 10;
+// Left justify number in string with 10 characters
+string justified = formatUInt(number, 'l', 10);
+ECHO(justified);
+```
+OUTPUT<br/>
+```
+AT script: 10  
+```
+<br/>
 
+### formatFloat
+`string formatFloat(double val, const string &in options = '', uint width = 0, uint precision = 0)`<br/>
+This function converts double/float **val** to string with options as 'l' for decimal or 'H' for hexadecimal. If **width** is provided the minimum length of the return string will be the value of **width.** If **precision** is provided the minimum number of decimal points with be the value of **precision**.<br/>
+**PARAMETERS**<br/>
+`val: double`<br/>
+`options: const string &in` default=''<br/>
+`width: uint` default=0<br/>
+`precision: uint` default=0<br/>
+**RETURN VALUE**<br/>
+`Return type: string`<br/>
+**EXAMPLE**<br/>
+```
+int number = 10;
+string num = formatFloat(number, '0', 8, 2);
+ECHO(num);
+```
+OUTPUT<br/>
+```
+AT script: 00010.00
+```
+<br/>
+
+The above format functions take a string that defines how the number should be formatted. The string is a combination of the following characters:
+```
 * l = left justify
 * 0 = pad with zeroes
 * \+ = always include the sign, even if positive
-* space = add a space in case of positive number
+* space = add a space in case of a positive number
 * h = hexadecimal integer small letters (not valid for formatFloat)
 * H = hexadecimal integer capital letters (not valid for formatFloat)
 * e = exponent character with small e (only valid for formatFloat)
 * E = exponent character with capital E (only valid for formatFloat)
-
-Examples:
+```
+**EXAMPLE**<br/>
 
 ```
-  // Left justify number in string with 10 characters
+  // Left justify number in a string with 10 characters
   string justified = formatInt(number, 'l', 10);
 ```
 
@@ -42,230 +201,690 @@ Examples:
 ```
 
 ```
-  // Right justified, padded with zeroes and two digits after decimal separator
+  // Right justified, padded with zeroes and two digits after the decimal separator
   string num = formatFloat(number, '0', 8, 2);
 ```
 
  ## Methods
 
-`uint length() const`
-Returns the length of the string.
+### length()
+`uint length() const`<br/>
+This method returns the length of the string.<br/>
+**PARAMETERS**<br/>
+`none`<br/>
+**RETURN VALUE**<br/>
+`Return type: uint`<br/>
+**EXAMPLE**<br/>
+```
+string valStringOne = "StringOne";
+int valIntRetrun = 0;
 
-`void resize(uint)`
-Sets the length of the string.
+ECHO("Example Start");
 
-`bool isEmpty() const`
-Returns true if the string is empty, i.e. the length is zero.
+valIntRetrun = valStringOne.length();
+ECHO(valIntRetrun);
 
-`string substr(uint start = 0, int count = -1) const`
-Returns a string with the content starting at start and the number of bytes given by count. The default arguments will return the whole string as the new string.
+ECHO("Example End");
+```
+OUTPUT<br/>
+```
+[10:49:40.213] Script Started
+[10:49:40.213] AT script: Example Start
+[10:49:40.213] AT script: 9
+[10:49:40.213] AT script: Example End
+[10:49:40.266] Script Stopped
+```
+<br/>
 
-`void insert(uint pos, const string &in other)`
-Inserts another string other at position pos in the original string.
+### resize
+`void resize(unit reslegth)`<br/>
+This method resizes/sets the length of the string.<br/>
+**PARAMETERS**<br/>
+`reslegth: unit`<br/>
+**RETURN VALUE**<br/>
+`Return type: void`<br/>
+**EXAMPLE**<br/>
+```
+string valStringOne = "StringOne";
+int valIntRetrun = 0;
 
-`void erase(uint pos, int count = -1)`
-Erases a range of characters from the string, starting at position pos and counting count characters.
+ECHO("Example Start");
 
-`int findFirst(const string &in str, uint start = 0) const`
-Find the first occurrence of the value str in the string, starting at start. If no occurrence is found a negative value will be returned.
+valStringOne.resize(valStringOne.length()+5);
+valIntRetrun = valStringOne.length();
+ECHO(valIntRetrun);
 
-`int findLast(const string &in str, int start = -1) const`
-Find the last occurrence of the value str in the string. If start is informed the search will begin at that position, i.e. any potential occurrence after that position will not be searched. If no occurrence is found a negative value will be returned.
+ECHO("Example End");
+```
+OUTPUT<br/>
+```
+[10:51:12.868] Script Started
+[10:51:12.868] AT script: Example Start
+[10:51:12.868] AT script: 14
+[10:51:12.868] AT script: Example End
+[10:51:12.923] Script Stopped
+```
+<br/>
 
-`int findFirstOf(const string &in chars, int start = 0) const`
+### isEmpty()
+`bool isEmpty() const`<br/>
+This method returns true if the string is empty, i.e. the length is zero.<br/>
+**PARAMETERS**<br/>
+`none`<br/>
+**RETURN VALUE**<br/>
+`Return type: bool`<br/>
+**EXAMPLE**<br/>
+```
+string valStringOne = "StringOne";
+int valIntRetrun = 0;
 
-`int findFirstNotOf(const string &in chars, int start = 0) const`
+ECHO("Example Start");
 
-`int findLastOf(const string &in chars, int start = -1) const`
+valStringOne.resize(valStringOne.length()+5);
+valIntRetrun = valStringOne.length();
+ECHO(valIntRetrun);
+if( valStringOne.isEmpty() ){
+	ECHO("Empty");
+}
+else{
+	ECHO("Not empty");
+}
 
-`int findLastNotOf(const string &in chars, int start = -1) const`
+ECHO("Example End");
+```
+OUTPUT<br/>
+```
+[10:56:05.260] Script Started
+[10:56:05.261] AT script: Example Start
+[10:56:05.261] AT script: 14
+[10:56:05.261] AT script: Not empty
+[10:56:05.261] AT script: Example End
+[10:56:05.312] Script Stopped
+```
+<br/>
 
-The first variant finds the first character in the string that matches on of the characters in chars, starting at start. If no occurrence is found a negative value will be returned.
+### substr
+`string substr(uint start = 0, int count = -1) const`<br/>
+This method returns a string with the content starting at the start and the number of bytes given by count. The default arguments will return the whole string as the new string.<br/>
+**PARAMETERS**<br/>
+`start: uint` default=0<br/>
+`count: int` default=-1<br/>
+**RETURN VALUE**<br/>
+`Return type: string`<br/>
+**EXAMPLE**<br/>
+```
+string valStringOne = "StringOne";
+int valIntRetrun = 0;
 
-The second variant finds the first character that doesn't match any of those in chars. The third and last variant are the same except they start the search from the end of the string.
+ECHO("Example Start");
+
+valStringOne.resize(valStringOne.length()+5);
+valIntRetrun = valStringOne.length();
+ECHO(valIntRetrun);
+ECHO( valStringOne.substr(0,3) );
+
+ECHO("Example End");
+```
+OUTPUT<br/>
+```
+[11:00:18.311] Script Started
+[11:00:18.311] AT script: Example Start
+[11:00:18.311] AT script: 14
+[11:00:18.311] AT script: Str
+[11:00:18.311] AT script: Example End
+[11:00:18.362] Script Stopped
+```
+<br/>
+
+### insert
+`void insert(uint pos, const string &in other)`<br/>
+This method inserts another string other at position pos in the original string.<br/>
+**PARAMETERS**<br/>
+`pos: uint`<br/>
+`other: const string &in`<br/>
+**RETURN VALUE**<br/>
+`Return type: void`<br/>
+**EXAMPLE**<br/>
+```
+string valStringOne = "StringOne";
+int valIntRetrun = 0;
+
+ECHO("Example Start");
+
+valStringOne.resize(valStringOne.length()+5);
+valIntRetrun = valStringOne.length();
+ECHO(valIntRetrun);
+valStringOne.insert(6,"Inserted");
+ECHO( valStringOne );
+
+ECHO("Example End");
+```
+OUTPUT<br/>
+```
+[11:28:11.030] Script Started
+[11:28:11.030] AT script: Example Start
+[11:28:11.030] AT script: 14
+[11:28:11.030] AT script: StringInsertedOne
+[11:28:11.030] AT script: Example End
+[11:28:11.087] Script Stopped
+```
+<br/>
+
+### erase
+`void erase(uint pos, int count = -1)`<br/>
+This method erases a range of characters from the string, starting at position pos and counting count characters.<br/>
+**PARAMETERS**<br/>
+`pos: uint`<br/>
+`count: int` default=-1<br/>
+**RETURN VALUE**<br/>
+`Return type: void`<br/>
+**EXAMPLE**<br/>
+```
+string valStringOne = "StringOne";
+int valIntRetrun = 0;
+
+ECHO("Example Start");
+
+valStringOne.resize(valStringOne.length()+5);
+valIntRetrun = valStringOne.length();
+ECHO(valIntRetrun);
+valStringOne.erase(6,3);
+ECHO( valStringOne );
+
+ECHO("Example End");
+```
+OUTPUT<br/>
+```
+[11:30:30.495] Script Started
+[11:30:30.495] AT script: Example Start
+[11:30:30.495] AT script: 14
+[11:30:30.495] AT script: String
+[11:30:30.495] AT script: Example End
+[11:30:30.549] Script Stopped
+```
+<br/>
+
+### findFirst
+`int findFirst(const string &in str, uint start = 0) const`<br/>
+This method finds the first occurrence of the value str in the string, starting at the start. If no occurrence is found a negative value will be returned.<br/>
+**PARAMETERS**<br/>
+`str: const string &in`<br/>
+`start: uint` default=0<br/>
+**RETURN VALUE**<br/>
+`Return type: int`<br/>
+**EXAMPLE**<br/>
+```
+string valStringOne = "StringOne";
+int valIntRetrun = 0;
+
+ECHO("Example Start");
+
+valStringOne.resize(valStringOne.length()+5);
+valIntRetrun = valStringOne.length();
+ECHO(valIntRetrun);
+valIntRetrun = valStringOne.findFirst("One",0);
+ECHO( valIntRetrun );
+
+ECHO("Example End");
+```
+OUTPUT<br/>
+```
+[11:34:53.168] Script Started
+[11:34:53.168] AT script: Example Start
+[11:34:53.168] AT script: 14
+[11:34:53.168] AT script: 6
+[11:34:53.168] AT script: Example End
+[11:34:53.232] Script Stopped
+```
+<br/>
+
+### findLast
+`int findLast(const string &in str, int start = -1) const`<br/>
+This method finds the last occurrence of the value str in the string. If the start is informed the search will begin at that position, i.e. any potential occurrence after that position will not be searched. If no occurrence is found a negative value will be returned.<br/>
+**PARAMETERS**<br/>
+`str: const string &in`<br/>
+`start: int` default=-1<br/>
+**RETURN VALUE**<br/>
+`Return type: int`<br/>
+**EXAMPLE**<br/>
+```
+string valStringOne = "StringOneStringOne";
+int valIntRetrun = 0;
+
+ECHO("Example Start");
+
+valIntRetrun = valStringOne.findLast("One");
+ECHO( valIntRetrun );
+
+ECHO("Example End");
+```
+OUTPUT<br/>
+```
+[11:40:54.164] Script Started
+[11:40:54.164] AT script: Example Start
+[11:40:54.164] AT script: 15
+[11:40:54.164] AT script: Example End
+[11:40:54.227] Script Stopped
+```
+<br/>
+
+### findFirstOf | findFirstNotOf | findLastOf | findLastNotOf
+`int findFirstOf(const string &in chars, int start = 0) const`<br/><br/>
+`int findFirstNotOf(const string &in chars, int start = 0) const`<br/>
+`int findLastOf(const string &in chars, int start = -1) const`<br/>
+`int findLastNotOf(const string &in chars, int start = -1) const`<br/>
+The first variant finds the first character in the string that matches one of the characters in chars, starting at the start. If no occurrence is found a negative value will be returned.<br/>
+The second variant finds the first character that doesn't match any of those in chars. The third and last variants are the same except they start the search from the end of the string.<br/>
+**PARAMETERS**<br/>
+`chars: const string &in`<br/>
+`start: int`<br/>
+**RETURN VALUE**<br/>
+`Return type: int`<br/>
+**EXAMPLE**<br/>
+```
+string valStringOne = "StringOneStringOne";
+int valIntRetrun = 0;
+
+ECHO("Example Start");
+
+valIntRetrun = valStringOne.findFirstOf("One");
+ECHO( valIntRetrun );
+
+ECHO("Example End");
+```
+OUTPUT<br/>
+```
+[11:42:09.533] Script Started
+[11:42:09.533] AT script: Example Start
+[11:42:09.533] AT script: 4
+[11:42:09.533] AT script: Example End
+[11:42:09.584] Script Stopped
+```
+<br/>
 
 Note
 These functions work on the individual bytes in the strings. They do not attempt to understand encoded characters, e.g. UTF-8 encoded characters that can take up to 4 bytes.
 
-`array<string>@ split(const string &in delimiter) const`
-
-Splits the string in smaller strings where the delimiter is found.
+### split
+`array<string>@ split(const string &in delimiter) const`<br/>
+This method splits the string into smaller strings where the delimiter is found.<br/>
+**PARAMETERS**<br/>
+`delimiter: const string &in`<br/>
+**RETURN VALUE**<br/>
+`Return type: array<string>@`<br/>
+**EXAMPLE**<br/>
+```
+array<string> strArr = "This is a line, separated, by commas.".split(",");
+for(int i=0; i<strArr.length(); i++)
+{
+	ECHO(strArr[i]);
+}
+```
+OUTPUT<br/>
+```
+AT script: This is a line
+AT script:  separated
+AT script:  by commas.
+```
+<br/>
 
 # 2. Arrays
 
-Declare array variables with the array identifier followed by the type of the elements within angle brackets. E.g.,
+## Declaration | Identifiers | Elements
 
-`array<int> a;` // A zero-length array of integers
+Declare array variables with the array identifier followed by the type of elements within angle brackets. e.g.,
 
-`array<int> b(3);` // An array of integers with 3 elements
-
-`array<int> c(3, 1);` // An array of integers with 3 elements, all set to 1 by default
-
-`array<int> d = {5,6,7};` // An array of integers with 3 elements with specific values
-
-`array<array<int>> a;` // An empty array of arrays of integers
-
-`array<array<int>> b = {{1,2},{3,4}}` // A 2 by 2 array with initialized values
+`array<int> a;`  A zero-length array of integers<br/>
+`array<int> b(3);` An array of integers with 3 elements<br/>
+`array<int> c(3, 1);` An array of integers with 3 elements, all set to 1 by default<br/>
+`array<int> d = {5,6,7};` An array of integers with 3 elements with specific values<br/>
+`array<array<int>> a;` An empty array of arrays of integers<br/>
+`array<array<int>> b = {{1,2},{3,4}}` A 2 by 2 array with initialized values<br/>
 
 ## Operators
 
-`= assignment`
-
-The assignment operator performs a shallow copy of the content.
-
-`[] index operator`
-
-The index operator returns the reference of an element allowing it to be inspected or modified. If the index is out of range, then an exception will be raised.
-
-`==, != equality`
-
-Performs a value comparison on each of the elements in the two arrays and returns true if all match the used operator.
+`= assignment` The assignment operator performs a shallow copy of the content.<br/>
+`[] index operator` The index operator returns the reference of an element allowing it to be inspected or modified. If the index is out of range, then an exception will be raised.<br/>
+`==, != equality` Performs a value comparison on each of the elements in the two arrays and returns true if all match the used operator.<br/>
 
 ## Methods
 
-`uint length() const`
+`uint length() const` Returns the length of the array.<br/>
+`void resize(uint)` Sets the new length of the array.<br/>
+`void reverse()` Reverses the order of the elements in the array.<br/>
 
-Returns the length of the array.
+`void insertAt(uint index, const T& in value)`<br/>
+`void insertAt(uint index, const array<T>& arr)`<br/>
+The above two methods, insert a new element, or another array of elements, into the array at the specified index.
 
-`void resize(uint)`
+`void insertLast(const T& in)` Appends an element at the end of the array.<br/>
+`void removeAt(uint index)` Removes the element at the specified index.<br/>
+`void removeLast()` Removes the last element of the array.<br/>
+`void removeRange(uint start, uint count)` Removes count elements starting from the start.<br/>
 
-Sets the new length of the array.
+`void sortAsc()`<br/>
+`void sortAsc(uint startAt, uint count)`<br/>
+The above two methods sorts the elements in the array in ascending order. For object types, this will use the type's opCmp method. The second variant will sort only the elements starting at index startAt and the following count elements.<br/>
 
-`void reverse()`
+`void sortDesc()`<br/>
+`void sortDesc(uint startAt, uint count)`<br/>
+This does the same thing as sortAsc except sorts the elements in descending order.
 
-Reverses the order of the elements in the array.
-
-```
-void insertAt(uint index, const T& in value)
-void insertAt(uint index, const array<T>& arr)
-```
-
-Inserts a new element, or another array of elements, into the array at the specified index.
-
-`void insertLast(const T& in)`
-
-Appends an element at the end of the array.
-
-`void removeAt(uint index)`
-
-Removes the element at the specified index.
-
-`void removeLast()`
-
-Removes the last element of the array.
-
-`void removeRange(uint start, uint count)`
-
-Removes count elements starting from start.
-
-```
-void sortAsc()
-void sortAsc(uint startAt, uint count)
-```
-
-Sorts the elements in the array in ascending order. For object types, this will use the type's opCmp method.
-
-The second variant will sort only the elements starting at index startAt and the following count elements.
-
-```
-void sortDesc()
-void sortDesc(uint startAt, uint count)
-```
-These does the same thing as sortAsc except sorts the elements in descending order.
-
-`void sort(const less &in compareFunc, uint startAt = 0, uint count = uint(-1))`
-This method takes as input a callback function to use for comparing two elements when sorting the array.
-
+`void sort(const less &in compareFunc, uint startAt = 0, uint count = uint(-1))` This method takes as input a callback function to use for comparing two elements when sorting the array.<br/>
 The callback function should take as parameters two references of the same type of the array elements and it should return a bool. The return value should be true if the first argument should be placed before the second argument.
 
 ```
-  array<int> arr = {3,2,1};
-  arr.sort(function(a,b) { return a < b; });
+array<int> arr = {3,2,1};
+arr.sort(function(a,b) { return a < b; });
 ```
-
 The example shows how to use the sort method with a callback to an anonymous function.
 
-Here's another example where the callback function is declared explicitly:
-
+Here's another example where the callback function is declared explicitly.
 ```
-  bool lessForInt(const int &in a, const int &in b)
-  {
+  bool lessForInt(const int &in a, const int &in b){
     return a < b;
   }
-  bool lessForHandle(const obj @&in a, const obj @&in b)
-  {
+  bool lessForHandle(const obj @&in a, const obj @&in b){
     return a < b;
   }
   void sortArrayOfInts(array<int> @arr) { arr.sort(lessForInt); }
   void sortArrayOfHandles(array<obj@> @arr) { arr.sort(lessForHandle); }
 ```
 
-`int find(const T& in)`
+`int find(const T& in)`<br/>
+`int find(uint startAt, const T& in)`<br/>
+The above two methods will return the index of the first element that has the same value as the wanted value. If no match is found the methods will return a negative value.<br/>
+For object types, this will use the type's opEquals or opCmp method to compare the value. For arrays of handles, any null handle will be skipped.<br/>
 
-`int find(uint startAt, const T& in)`
-
-These will return the index of the first element that has the same value as the wanted value.
-
-For object types, this will use the type's opEquals or opCmp method to compare the value. For arrays of handles any null handle will be skipped.
-
+`int findByRef(const T& in)`<br/>
+`int findByRef(uint startAt, const T& in)`<br/>
+The above two methods will search for a matching address. These are especially useful for arrays of handles where specific instances of objects are desired, and not just objects that happen to have equal value.<br/>
 If no match is found the methods will return a negative value.
 
-`int findByRef(const T& in)`
-
-`int findByRef(uint startAt, const T& in)`
-
-These will search for a matching address. These are especially useful for arrays of handles where specific instances of objects are desired, and not just objects that happen to have equal value.
-
-If no match is found the methods will return a negative value.
-
-Script example
+**EXAMPLE**<br/>
 ```
-  int main()
-  {
-    array<int> arr = {1,2,3}; // 1,2,3
-    arr.insertLast(0);        // 1,2,3,0
-    arr.insertAt(2,4);        // 1,2,4,3,0
-    arr.removeAt(1);          // 1,4,3,0
-    arr.sortAsc();            // 0,1,3,4
+void main()
+{
+    array<int> arr = {1,2,3,4,5,6,7,8,9,4};
+	
+	ECHO( arr.find(4) );
+	ECHO( arr.find(6,4) );
+	
+	arr.reverse();
+	for( uint n = 0; n < arr.length(); n++ )
+		ECHO(arr[n]);
+	
+    arr.insertLast(0);
+    arr.insertAt(2,4);
+    arr.removeAt(1);
+    arr.sortAsc();
     int sum = 0;
     for( uint n = 0; n < arr.length(); n++ )
-      sum += arr[n];
-    return sum;
-  }
+        sum += arr[n];
+	ECHO(sum);
+}
 ```
+OUTPUT<br/>
+```
+[19:28:22.453] Script Started
+[19:28:22.453] AT script: 3
+[19:28:22.454] AT script: 9
+[19:28:22.454] AT script: 4
+[19:28:22.454] AT script: 9
+[19:28:22.454] AT script: 8
+[19:28:22.454] AT script: 7
+[19:28:22.454] AT script: 6
+[19:28:22.454] AT script: 5
+[19:28:22.454] AT script: 4
+[19:28:22.454] AT script: 3
+[19:28:22.454] AT script: 2
+[19:28:22.454] AT script: 1
+[19:28:22.454] AT script: 44
+[19:28:22.507] Script Stopped
+```
+<br/>
 
 # 3. datetime
 
 ## Methods
 
-`uint get_year() const property`
+### get_year()
+`uint get_year() const property`<br/>
+This method returns the year of the date stored in the object.<br/>
+**PARAMETERS**<br/>
+`none`<br/>
+**RETURN VALUE**<br/>
+`Return type: uint`<br/>
+**EXAMPLE**<br/>
+```
+datetime valDateTime;
+int valReturned = 0;
 
-Returns the year of the date stored in the object.
+ECHO("Example Start");
+valReturned = valDateTime.get_year();
+ECHO(valReturned );
+ECHO("Example End");
+```
+OUTPUT<br/>
+```
+[11:44:20.889] Script Started
+[11:44:20.889] AT script: Example Start
+[11:44:20.889] AT script: 2023
+[11:44:20.889] AT script: Example End
+[11:44:20.939] Script Stopped
+```
+<br/>
 
-`uint get_month() const property`
+### get_month()
+`uint get_month() const property`<br/>
+This method returns the month of the date stored in the object. The range is 1 to 12, i.e. January to December.<br/>
+**PARAMETERS**<br/>
+`none`<br/>
+**RETURN VALUE**<br/>
+`Return type: uint`<br/>
+**EXAMPLE**<br/>
+```
+datetime valDateTime;
+int valReturned = 0;
 
-Returns the month of the date stored in the object. The range is 1 to 12, i.e. 1 is January, 12 is December, and so on.
+ECHO("Example Start");
+valReturned = valDateTime.get_month();
+ECHO(valReturned );
+ECHO("Example End");
+```
+OUTPUT<br/>
+```
+[11:44:20.889] Script Started
+[11:44:20.889] AT script: Example Start
+[11:44:20.889] AT script: 5
+[11:44:20.889] AT script: Example End
+[11:44:20.939] Script Stopped
+```
+<br/>
 
-`uint get_day() const property`
+### get_day()
+`uint get_day() const property`<br/>
+This method returns the day of the month of the date stored in the object.<br/>
+**PARAMETERS**<br/>
+`none`<br/>
+**RETURN VALUE**<br/>
+`Return type: uint`<br/>
+**EXAMPLE**<br/>
+```
+datetime valDateTime;
+int valReturned = 0;
 
-Returns the day of the month of the date stored in the object.
+ECHO("Example Start");
+valReturned = valDateTime.get_day();
+ECHO(valReturned );
+ECHO("Example End");
+```
+OUTPUT<br/>
+```
+[11:44:20.889] Script Started
+[11:44:20.889] AT script: Example Start
+[11:44:20.889] AT script: 10
+[11:44:20.889] AT script: Example End
+[11:44:20.939] Script Stopped
+```
+<br/>
 
-`uint get_hour() const property`
+### get_hour()
+`uint get_hour() const property`<br/>
+This method returns the hour of the time stored in the object. The range is 0 to 23.<br/>
+**PARAMETERS**<br/>
+`none`<br/>
+**RETURN VALUE**<br/>
+`Return type: uint`<br/>
+**EXAMPLE**<br/>
+```
+datetime valDateTime;
+int valReturned = 0;
 
-Returns the hour of the time stored in the object. The range is 0 to 23.
+ECHO("Example Start");
+valReturned = valDateTime.get_hour();
+ECHO(valReturned );
+ECHO("Example End");
+```
+OUTPUT<br/>
+```
+[11:44:20.889] Script Started
+[11:44:20.889] AT script: Example Start
+[11:44:20.889] AT script: 6
+[11:44:20.889] AT script: Example End
+[11:44:20.939] Script Stopped
+```
+<br/>
 
-`uint get_minute() const property`
+### get_minute()
+`uint get_minute() const property`<br/>
+This method returns the minute of the time stored in the object. The range is 0 to 59.<br/>
+**PARAMETERS**<br/>
+`none`<br/>
+**RETURN VALUE**<br/>
+`Return type: uint`<br/>
+**EXAMPLE**<br/>
+```
+datetime valDateTime;
+int valReturned = 0;
 
-Returns the minute of the time stored in the object. The range is 0 to 59.
+ECHO("Example Start");
+valReturned = valDateTime.get_minute();
+ECHO(valReturned );
+ECHO("Example End");
+```
+OUTPUT<br/>
+```
+[11:44:20.889] Script Started
+[11:44:20.889] AT script: Example Start
+[11:44:20.889] AT script: 51
+[11:44:20.889] AT script: Example End
+[11:44:20.939] Script Stopped
+```
+<br/>
 
-`uint get_second() const property`
+### get_second()
+`uint get_second() const property`<br/>
+This method returns the second of the time stored in the object. The range is 0 to 59.<br/>
+**PARAMETERS**<br/>
+`none`<br/>
+**RETURN VALUE**<br/>
+`Return type: uint`<br/>
+**EXAMPLE**<br/>
+```
+datetime valDateTime;
+int valReturned = 0;
 
-Returns the second of the time stored in the object. The range is 0 to 59.
+ECHO("Example Start");
+valReturned = valDateTime.get_second();
+ECHO(valReturned );
+ECHO("Example End");
+```
+OUTPUT<br/>
+```
+[11:44:20.889] Script Started
+[11:44:20.889] AT script: Example Start
+[11:44:20.889] AT script: 15
+[11:44:20.889] AT script: Example End
+[11:44:20.939] Script Stopped
+```
+<br/>
 
-`bool setDate(uint year, uint month, uint day)`
+### setDate
+`bool setDate(uint year, uint month, uint day)`<br/>
+This method sets the date. It returns true if the specified date is valid. It does not modify the object if not valid.<br/>
+**PARAMETERS**<br/>
+`year: uint`<br/>
+`month: uint`<br/>
+`day: uint`<br/>
+**RETURN VALUE**<br/>
+`Return type: bool`<br/>
+**EXAMPLE**<br/>
+```
+datetime valDateTime;
+int valReturned = 0;
 
-`bool setTime(uint hour, uint minute, uint second)`
+ECHO("Example Start");
 
-Sets the date or time. Returns true if the specified date or time is valid. Does not modify the object if not valid.
+valDateTime.setDate(2023, 5, 11);
 
+valReturned = valDateTime.get_year();
+ECHO(valReturned);
+valReturned = valDateTime.get_month();
+ECHO(valReturned);
+valReturned = valDateTime.get_day();
+ECHO(valReturned);
+
+ECHO("Example End");
+```
+OUTPUT<br/>
+```
+[11:59:12.734] Script Started
+[11:59:12.734] AT script: Example Start
+[11:59:12.734] AT script: 2023
+[11:59:12.734] AT script: 5
+[11:59:12.734] AT script: 11
+[11:59:12.734] AT script: Example End
+[11:59:12.796] Script Stopped
+```
+<br/>
+
+### setTime
+`bool setTime(uint hour, uint minute, uint second)`<br/>
+This method sets the time. It returns true if the specified time is valid. It does not modify the object if not valid.<br/>
+**PARAMETERS**<br/>
+`hour: uint`<br/>
+`minute: uint`<br/>
+`second: uint`<br/>
+**RETURN VALUE**<br/>
+`Return type: bool`<br/>
+**EXAMPLE**<br/>
+```
+datetime valDateTime;
+int valReturned = 0;
+
+ECHO("Example Start");
+
+valDateTime.setTime(9, 10, 11);
+
+valReturned = valDateTime.get_hour();
+ECHO(valReturned);
+valReturned = valDateTime.get_minute();
+ECHO(valReturned);
+valReturned = valDateTime.get_second();
+ECHO(valReturned);
+
+ECHO("Example End");
+```
+OUTPUT<br/>
+```
+[11:59:12.734] Script Started
+[11:59:12.734] AT script: Example Start
+[11:59:12.734] AT script: 9
+[11:59:12.734] AT script: 10
+[11:59:12.734] AT script: 11
+[11:59:12.734] AT script: Example End
+[11:59:12.796] Script Stopped
+```
+<br/>
 Reference: AngelScripts
