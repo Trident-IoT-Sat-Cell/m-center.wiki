@@ -40,13 +40,13 @@ All expression statements must end with a ;.
   }
   else
   {
-    // Do something else if value is greater than or equal to 10``
+    // Do something else if value is greater than or equal to 10
   }
 ```
 
-If statements are used to decide whether to execute a part of the logic or not depending on a certain condition. The conditional expression must always evaluate to true or false.
+```If``` statements are used to decide whether to execute a part of the logic or not depending on a certain condition. The conditional expression must always evaluate to true or false.
 
-It's possible to chain several if-else statements, in which case each condition will be evaluated sequentially until one is found to be true.
+It's possible to chain several ```if-else``` statements, in which case each condition will be evaluated sequentially until one is found to be true.
 
 ```
   switch( value )
@@ -63,7 +63,7 @@ It's possible to chain several if-else statements, in which case each condition 
   }
 ```
 
-If you have an integer (signed or unsigned) expression that have many different outcomes that should lead to different code, a switch case is often the best choice for implementing the condition. It is much faster than a series of ifs, especially if all of the case values are close in numbers.
+If you have an integer (signed or unsigned) expression that has many different outcomes that should lead to different codes, a switch case is often the best choice for implementing the condition. It is much faster than a series of ```if```, especially if all of the case values are close in numbers.
 
 Each case should be terminated with a break statement unless you want the code to continue with the next case.
 
@@ -88,7 +88,7 @@ The case value can be a constant variable that was initialized with a constant e
   } while( j < 10 );
 ```
 
-For both while and do-while the expression that determines if the loop should continue must evaluate to either true or false. If it evaluates to true, the loop continues, otherwise it stops and the code will continue with the next statement immediately following the loop.
+For both ```while``` and ```do-while``` the expression that determines if the loop should continue must evaluate to either true or false. If it evaluates to true, the loop continues, otherwise it stops and the code will continue with the next statement immediately following the loop.
 
   // More compact loop, where condition is checked before the logic is executed
 
@@ -99,9 +99,9 @@ For both while and do-while the expression that determines if the loop should co
   }
 ```
 
-The for loop is a more compact form of a while loop. The first part of the statement (until the first ;) is executed only once, before the loop starts. Here it is possible to declare a variable that will be visible only within the loop statement. The second part is the condition that must be satisfied for the loop to be executed. A blank expression here will always evaluate to true. The last part is executed after the logic within the loop, e.g. used to increment an iteration variable.
+The ```for``` loop is a more compact form of a ```while``` loop. The first part of the statement (until the first ;) is executed only once, before the loop starts. Here it is possible to declare a variable that will be visible only within the loop statement. The second part is the condition that must be satisfied for the loop to be executed. A blank expression here will always evaluate to true. The last part is executed after the logic within the loop, e.g. used to increment an iteration variable.
 
-Multiple variables can be declared in the for loop, separated by ,. Likewise, multiple increment expressions can be used in the last part by separating them with ,.
+Multiple variables can be declared in the ```for``` loop, separated by ,. Likewise, multiple increment expressions can be used in the last part by separating them with ,.
 
 **Loop control: break / continue**
 
