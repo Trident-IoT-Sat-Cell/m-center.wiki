@@ -152,8 +152,7 @@ FALSE: OFF<br/>
 7 = LENA-R8 <br/>
 8 = LARA-R3 <br/>
 9 = SARA-R5 <br/>
-10 = SARA-R4/SARA-N4 <br/>
-11 = LARA-R6/LARA-L6<br/>
+10 = LEXI-R5 <br/>
 `trace_mode: int` default=0 <br/>
 0 = default trace port <br/>
 1 = Trace socket <br/>
