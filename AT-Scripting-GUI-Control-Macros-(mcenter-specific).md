@@ -150,9 +150,8 @@ FALSE: OFF<br/>
 5 = TOBY-L4 <br/>
 6 = SARA-G4/SARA-N3 <br/>
 7 = LENA-R8 <br/>
-8 = LARA-R3 <br/>
-9 = SARA-R5 <br/>
-10 = LEXI-R5 <br/>
+8 = SARA-R5/LEXI-R5 <br/>
+9 = LARA-R3 <br/>
 `trace_mode: int` default=0 <br/>
 0 = default trace port <br/>
 1 = Trace socket <br/>
