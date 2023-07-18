@@ -1,18 +1,18 @@
 # 1. Introduction
-This document provides a set of rules and recommendations that will support the production of source code of uniform, high quality in all domains. It is intended as a reference document for scripts developers.
+This document provides rules and recommendations that support the production of AT scripts. It is a reference document for script developers.
 
-It is the m-center GitHub repository manager's responsibility to ensure scripts developed for an m-center meet this requirement. 
-
-When editing a file, apply the referred coding convention and, in general, follow the existing style within the file.
+When editing a file, apply the referred coding convention and, follow the style within the file.
 
 # 2. Coding Convention
-All the below-mentioned sections should be followed.
+All the below-mentioned sections shall be followed.
 
 ## Script naming convention 
-File names shall start with a module name denoted by lowercase letters and an underscore, if applicable, followed by an optional component or feature name denoted by lowercase letters and an underscore, followed by an additional qualifier segment consisting of a mixed case, but starting with a lowercase letter:
-The module/component name prefix should be short (e.g., 4-6 letters) but unique in the system.
-\
-\<directory_name\>_\<supported module\>_\<short description\>_\<complexity level\>
+File names shall start with the directory name in lowercase letters and an underscore.
+Followed by the supported modules (specific/all) in lowercase letters and an underscore, then followed by a short description in lowercase letters and an underscore and at the end followed by the complexity level (basic/advance) in lowercase letter.
+
+Name a script as below: 
+
+\<directory_name\>\_\<supported module\>\_\<short description\>_\<complexity level\>
 
 * directory_name: knowledge-based directory name (sub folder short name: audio, cell, debug, sec, fwUpdate, ipApp, con, location, mno, powerMng, sim, sys respectively for each folder).
 * supported module: ALL for all modems or modem name in case of a specific script.
@@ -26,7 +26,7 @@ E.g., GitHub directory path m-center/at_scripts/cell_modem/ contains script:\
 All AT scripts shall begin with the following legal headers:
 
 /\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\**\*\*\*\*\*\*\
-\*  Copyright (c) 2021 u-blox AG, Thalwil, Switzerland.\
+\*  Copyright (c) 2020 u-blox AG, Thalwil, Switzerland.\
 \*\
 \* Licensed under the Apache License, Version 2.0 (the "License");\
 \* you may not use this file except in compliance with the License.\
@@ -49,6 +49,7 @@ All AT scripts shall begin with the following legal headers:
 \*		and submodule series.\
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\**\*\*\*\*\*\*\
 \* Modules:		All Products\
+\* Tested on:    [Module Name]\
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\**\*\*\*\*\*\*/
 
 # 3. Naming Conventions
