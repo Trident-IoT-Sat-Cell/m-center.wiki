@@ -731,7 +731,7 @@ OUTPUT<br/>
 
 ### get_hour()
 `uint get_hour() const property`<br/>
-This method returns the hour of the time stored in the object. The range is 0 to 23.<br/>
+This method returns the hour of the time (UTC) stored in the object. The range is 0 to 23.<br/>
 **PARAMETERS**<br/>
 `none`<br/>
 **RETURN VALUE**<br/>
@@ -777,7 +777,7 @@ OUTPUT<br/>
 ```
 [11:44:20.889] Script Started
 [11:44:20.889] AT script: Example Start
-[11:44:20.889] AT script: 51
+[11:44:20.889] AT script: 44
 [11:44:20.889] AT script: Example End
 [11:44:20.939] Script Stopped
 ```
@@ -804,7 +804,7 @@ OUTPUT<br/>
 ```
 [11:44:20.889] Script Started
 [11:44:20.889] AT script: Example Start
-[11:44:20.889] AT script: 15
+[11:44:20.889] AT script: 20
 [11:44:20.889] AT script: Example End
 [11:44:20.939] Script Stopped
 ```
