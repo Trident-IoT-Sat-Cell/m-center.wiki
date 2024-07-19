@@ -886,5 +886,95 @@ OUTPUT<br/>
 [11:59:12.734] AT script: Example End
 [11:59:12.796] Script Stopped
 ```
+
+# 4. JSON<br/>
+JSON Support is added in AT Scripting at a core level. Please check the following API:<br/>
+`enum jsonType{OBJECT_VALUE,ARRAY_VALUE,BOOLEAN_VALUE,STRING_VALUE,NUMBER_VALUE,REAL_VALUE,NULL_VALUE};`<br/>
+
+## Methods<br/>
+```
+void set(const string &in, const bool&in)
+bool get(const string &in, bool &out) const
+void set(const string &in, const int64&in)
+bool get(const string &in, int64 &out) const
+void set(const string &in, const double&in)
+bool get(const string &in, double &out) const
+void set(const string &in, const string&in)
+bool get(const string &in, string &out) const
+void set(const string &in, const array<json@>&in)
+bool get(const string &in, array<json@> &out) const
+bool exists(const string &in) const
+bool isEmpty() const
+uint getSize() const
+void clear()
+jsonType getType()
+```
+## Operators<br/>
+= assignment<br/>
+The assignment operator performs a shallow copy of the content.<br/>
+
+[] index operator<br/>
+The index operator takes a string for the key and returns a reference to the value. If the key/value pair doesn't exist it will be inserted with a null value.<br/>
+
+## Global Functions<br/>
+```
+json@ jsonParseFile(const string& in)
+json@ jsonParse(const string& in)
+bool jsonWriteFile(const json& in json,const string& in)
+bool jsonWrite(const json& in json,string& out)
+```
+<br/>
+
+# 5. Math | Trignometry<br/>
+Basic trigonometric functions Support is added in AT Scripting at a core level. Please check the following API:<br/>
+https://www.angelcode.com/angelscript/sdk/docs/manual/doc_addon_math.html<br/>
+
+# 6. Script Global Variables<br/>
+The m-center GUI provides a Key/Value pair edit box where the user can configure "Script global variables", which can be accessed in the angel script. Users can add, edit, or delete a global variable with the help of the interface provided (Buttons Add/Edit/Delete). Move Up and Move Down buttons are provided just to re-arrange the variables according to the user's choice.<br/>
+
+Users can also add, edit, or delete the Script global variables through the AT Script commands. A general example is given below. Variables added through the script are also available in the UI interface and vice versa.<br/>
+
+​Script global variables are non-volatile, which means if the user closes the AT script or the m-center, it will retain the global variables.
+
+**EXAMPLE**<br/>
+```
+​void main() 
+{     
+    string var1;     
+    string var2;     
+    var1 = string(mc_env["testVar"]); // Accessing a global variable and saving to a string     
+    mc_env.get("testVar", var2);      // Alternate Access method     
+    mc_env["testVar"] = "value2";     // Setting a value of global variable     
+    mc_env["newVar"] = "value3";      // Creating a new global variable If a variable does not exist, it will be created 
+}
+```
+<br/>
+
+# 7. Script Stop/Abort Callback<br/>
+`void SET_ABORT_CALLBACK(function callback)`<br/>
+This macro is used to set the user-defined function (callback) which will be called when the user stops or aborts the script.<br/>
+The callback function can be set using MACRO void SET_ABORT_CALLBACK(callback).<br/>
+The callback function name can be custom or user-defined.<br/>
+The macro signature should remain as specified in the example below.<br/>
+
+**PARAMETERS**<br/>
+`callback: callback function`<br/>
+**RETURN VALUE**<br/>
+`Return type: none`<br/>
+**EXAMPLE**<br/>
+```
+​void main(){
+    ...
+    SET_ABORT_CALLBACK(MyCallback); 
+    ...
+}
+void MyCallback()
+{
+    ECHO("Script Abort event");
+}
+```
+
+<br/>
+<br/>
 <br/>
 Reference: AngelScripts
