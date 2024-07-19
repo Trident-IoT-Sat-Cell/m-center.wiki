@@ -384,6 +384,45 @@ Script Stopped
 `m-center v02.08.00 (and onward) string|uint16|uint32`
 ***
 
+## TIMEELAPSED
+`int TIMEELAPSED(void);`
+
+This macro returns the time elapsed since the start of the AT script in milliseconds. <br/>
+
+**PARAMETERS**<br/>
+`void`<br/>
+
+**RETURN VALUE**<br/>
+`Return type: int` Time elapsed since the start of the AT script in milliseconds<br/>
+
+**EXAMPLE**<br/>
+```
+SENDAT("AT", 1000, "OK");
+ECHO TIMEELAPSED();
+PAUSE(10);
+SENDAT("AT+CGMI", 1000, "OK");
+ECHO TIMEELAPSED();
+PAUSE(20);
+```
+OUTPUT
+```
+Script Started
+AT
+OK
+AT script: 79
+AT script: Starting Pause: <10> msec
+AT+CGMI
+u-blox
+OK
+AT script: 204
+AT script: Starting Pause: <20> msec
+Script Stopped
+```
+
+**SUPPORTED BY**<br/>
+`m-center v02.09.00 (and onward)`
+***
+
 ## STOP
 `void STOP(string msg);`
 
@@ -723,4 +762,29 @@ Script Stopped
 ```
 **SUPPORTED BY**<br/>
 `m-center v02.08.00 (and onward)`
+***
+
+## UI_INFO
+`bool UI_INFO(string Head, string Body, int Yes_No/Ok);`<br/><br/>
+This macro gets text as input as parameters. A pop-up is displayed that allows the user to perform the desired action, while action is returned by the macro in the script as a bool. The return value can later be used inside the script.<br/>
+
+**PARAMETERS**<br/>
+`Head: string`<br/>
+`Body: string`<br/>
+`Yes_No/Ok: int`<br/>
+
+**RETURN VALUE**<br/>
+`Return type: bool`<br/>
+
+**EXAMPLE**
+```
+UI_INFO("m-center -Head","m-center -Body This is message body",0);
+UI_INFO("m-center -Head","m-center -Body This is message body",1);
+```
+OUTPUT
+```
+Message boxes are displayed.
+```
+**SUPPORTED BY**<br/>
+`m-center v02.09.00 (and onward)`
 ***
