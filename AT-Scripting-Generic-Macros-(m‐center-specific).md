@@ -232,6 +232,9 @@ Sets the RTS (request-to-send) flow control.<br/>
 **RETURN VALUE**<br/>
 `Return type: void`<br/>
 
+**EXAMPLE**<br/>
+See the example of SETCOMDTR<br/>
+
 **SUPPORTED BY**<br/>
 `m-center v02.05.00 (and onward)`<br/>
 ***
@@ -246,6 +249,49 @@ Sets the DTR (data-terminal-ready) flow control.<br/>
 
 **RETURN VALUE**<br/>
 `Return type: void`<br/>
+
+**EXAMPLE**
+```
+void update_status()
+{
+    ECHO("GET updated status");
+    ECHO("{CTS:" + GETCOMCTS()+"},{RI:" + GETCOMRI()+"},{DCD:" + GETCOMDCD()+"}");
+}
+
+void DTR_testing(){
+
+    ECHO("SET DTR TO FALSE");
+    SETCOMDTR(false);
+    PAUSE(100);
+    update_status();
+
+
+    ECHO("SET DTR TO TRUE");
+    SETCOMDTR(true);
+    PAUSE(100);
+    update_status();
+}
+
+void main(){
+    update_status();
+    DTR_testing();
+}
+```
+OUTPUT
+```
+[10:26:27.954] Script Started
+[10:26:27.954] AT script: GET updated status
+[10:26:27.954] AT script: {CTS:false},{RI:false},{DCD:false}
+[10:26:27.954] AT script: SET DTR TO FALSE
+[10:26:27.958] AT script: Starting Pause: <100> msec
+[10:26:28.073] AT script: GET updated status
+[10:26:28.073] AT script: {CTS:false},{RI:false},{DCD:false}
+[10:26:28.073] AT script: SET DTR TO TRUE
+[10:26:28.078] AT script: Starting Pause: <100> msec
+[10:26:28.183] AT script: GET updated status
+[10:26:28.183] AT script: {CTS:false},{RI:false},{DCD:false}
+[10:26:28.244] Script Ended
+```
 
 **SUPPORTED BY**<br/>
 `m-center v02.05.00 (and onward)`<br/>
@@ -262,6 +308,9 @@ Gets the CTS (clear-to-send) status of the modem.<br/>
 **RETURN VALUE**<br/>
 `Return type: bool` true=low | false=high<br/>
 
+**EXAMPLE**<br/>
+See the example of SETCOMDTR<br/>
+
 **SUPPORTED BY**<br/>
 `m-center v02.05.00 (and onward)`<br/>
 ***
@@ -276,6 +325,9 @@ Gets the DSR (data-set-ready) status of the modem.<br/>
 
 **RETURN VALUE**<br/>
 `Return type: bool` true=low | false=high<br/>
+
+**EXAMPLE**<br/>
+See the example of SETCOMDTR<br/>
 
 **SUPPORTED BY**<br/>
 `m-center v02.05.00 (and onward)`<br/>
@@ -292,6 +344,9 @@ Gets the RI (ring indicator) status of the modem.<br/>
 **RETURN VALUE**<br/>
 `Return type: bool` true=low | false=high<br/>
 
+**EXAMPLE**<br/>
+See the example of SETCOMDTR<br/>
+
 **SUPPORTED BY**<br/>
 `m-center v02.05.00 (and onward)`<br/>
 ***
@@ -301,12 +356,14 @@ Gets the RI (ring indicator) status of the modem.<br/>
 
 Gets the RLSD (receive-line-signal-detect) status of the modem.<br/>
 
-
 **PARAMETERS**<br/>
 `void`
 
 **RETURN VALUE**<br/>
 `Return type: bool` true=low | false=high<br/>
+
+**EXAMPLE**<br/>
+See the example of SETCOMDTR<br/>
 
 **SUPPORTED BY**<br/>
 `m-center v02.05.00 (and onward)`<br/>
