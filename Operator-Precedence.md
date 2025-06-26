@@ -1,4 +1,4 @@
-In expressions, the operator with the highest precedence is always computed first.
+In expressions, the operator with the highest precedence is always computed first. 
 
 # Unary operators
 
