@@ -1,5 +1,5 @@
 
-| Expression | Example |
+| Expression | Example | 
 | ---------- | ------- |
 | Assignment | `lvalue = rvalue;` |
 | Function Call | `func(arg);` |
