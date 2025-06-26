@@ -1,4 +1,4 @@
-# 1. Introduction
+# 1. Introduction 
 This document provides details about all the macros that can be used to control GUI features from AT scripting. e.g. open/close the serial port, start/stop tracing, etc.
 
 # 2. COM Port Macros
