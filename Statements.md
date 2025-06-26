@@ -1,4 +1,4 @@
-**Variable declarations**
+**Variable declarations** 
 
 ```
   int var = 0, var2 = 10;
