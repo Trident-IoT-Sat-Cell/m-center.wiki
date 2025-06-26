@@ -3,7 +3,7 @@ Welcome to the m-center wiki!
 ## Main Topics
 * [AT Scripting Formatting Guidelines](https://github.com/Trident-IoT-Sat-Cell/m-center/wiki/AT-Scripting-Formatting-Guidelines)
 * [AT Scripting Generic Macros](https://github.com/Trident-IoT-Sat-Cell/m-center/wiki/AT-Scripting-Generic-Macros-(m%E2%80%90center-specific))
-* [AT Scripting GUI Control Macros]https://github.com/Trident-IoT-Sat-Cell/m-center/wiki/AT-Scripting-Generic-Macros-(m%E2%80%90center-specific))
+* [AT Scripting GUI Control Macros](https://github.com/Trident-IoT-Sat-Cell/m-center/wiki/AT-Scripting-Generic-Macros-(m%E2%80%90center-specific))
 * [The Scripting Language - Statements](https://github.com/Trident-IoT-Sat-Cell/m-center/wiki/Statements)
 * [The Scripting Language - Expressions](https://github.com/Trident-IoT-Sat-Cell/m-center/wiki/Expressions)
 * [The Scripting Language - Operator Precedence](https://github.com/Trident-IoT-Sat-Cell/m-center/wiki/Operator-Precedence)
