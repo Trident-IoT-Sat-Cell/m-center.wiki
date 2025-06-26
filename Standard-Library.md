@@ -1,4 +1,4 @@
-# 1. String
+# 1. String 
  ## Functions
 
 ### join
