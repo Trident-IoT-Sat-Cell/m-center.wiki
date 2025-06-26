@@ -1,3 +1,4 @@
+ 
 > * backslash (`\`) is used to write (") inside a string. e.g. str\"str<br/>
 > * If ";" is used at the end of AT command, then it is recommended to use a double semicolon ";;" e.g. in SENDAT() macro.<br/>
 > * If the main is defined, make sure to call all macros inside main or a function. Only variables can be called outside the scope of main functions. If a macro is called outside the main or any function script will not run and return an error.
